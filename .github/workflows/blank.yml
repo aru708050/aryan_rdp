@@ -18,6 +18,8 @@ jobs:
       - name: Enable Screen Sharing (VNC)
         run: |
           sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate -configure -access -on -privs -all -restart -agent -clientopts -setvnclegacy -vnclegacy yes -setvncpw -vncpw "$VNC_PASSWORD"
+          sudo dscl . -passwd /Users/runner "$VNC_PASSWORD"
+          echo "Remote Management enabled, runner password set to VNC password."
 
       - name: Prevent Sleep & Screen Lock
         run: |
