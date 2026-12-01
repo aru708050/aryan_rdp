@@ -66,6 +66,15 @@ jobs:
             exit 1
           fi
 
+      - name: Wake Display and Restart VNC
+        run: |
+          caffeinate -u -t 5
+          sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -restart -agent
+          sleep 3
+          screencapture -x /tmp/test.png
+          ls -la /tmp/test.png
+          echo "Display wake + VNC restart done."
+
       - name: Maintain Connection
         run: |
           echo ""
